@@ -5,7 +5,12 @@ This repository accompanies two manuscripts by Xiyu Hu.
 1. *Weak Mixing of Polygonal Billiards and Spectral Rigidity of Euclidean Cone Surfaces*
 2. *Weak Mixing of Billiards in Convex Polytopes*
 
-**Proof status.** The development is partial. Neither main theorem about the physical billiard flow has an end-to-end Lean proof here. Some results below are unconditional theorems about angular functions or reflection groups. The spectral theorem has explicit hypotheses on the flow and the regularizing operators.
+**Proof status.** Both main criteria have conditional Lean proofs. The hypotheses on a geometric realization of the billiard flow remain open in this project. In particular, this is not an end-to-end verification of either manuscript.
+
+| Main result | Lean entry point | Inputs still required |
+| --- | --- | --- |
+| Polygonal weak mixing, ergodicity and the existence of an irrational angle are equivalent | [Polygon.weakMixing_criterion](Billiards/Spectrum.lean) | A folded double, regularized calculus, local angular data for its weak kernel, velocity law, finite reflection itineraries and lifted side headings |
+| Polytope point spectrum and the five equivalent conditions | [Polytope.weakMixing_criterion](Billiards/Main.lean) | A folded lift with the analytic data, local spatial test and unfolding data for its weak kernel, and finite collision itineraries |
 
 ## Build and audit
 
@@ -33,9 +38,13 @@ Start at [Field.lean](Billiards/Field.lean), theorem `Billiards.eigenfunction_ri
 
 In particular, the proof takes a weak limit against a fixed coarse input before letting the coarse scale shrink. It derives the missing lowering derivative from the projected residual and identifies its norm by two successive weak limits of the mixed graph identity.
 
+## From point spectrum to the product flow
+
+[Product](Billiards/Product.lean) defines weak mixing by ergodicity of the synchronous product. [Mixing](Billiards/Mixing.lean) proves its equivalence to ergodicity for a strongly continuous probability flow with separable L² and no nonzero time frequencies. The argument passes from an invariant event to equivariant [sections](Billiards/Sections.lean), then to a [compact covariance operator](Billiards/Covariance.lean) on [centered functions](Billiards/MeanZero.lean). The [spectral argument](Billiards/WeakMixing.lean) rules out a nonzero such operator. [Factor](Billiards/Factor.lean) descends the dynamics from the double.
+
 ## Polygonal billiards
 
-[Polygon.lean](Billiards/Polygon.lean) identifies the velocity reflection formula and proves that all reflection-invariant L² functions on the circle are constant exactly when some interior angle is irrational relative to π, for the given sequence of lifted headings. [Return.lean](Billiards/Return.lean) proves the first-return obstruction on a flight strip under the suspension laws and vanishing of the corresponding flow eigenspace.
+[Polygon.lean](Billiards/Polygon.lean) identifies the velocity reflection formula and proves that all reflection-invariant L² functions on the circle are constant exactly when some interior angle is irrational relative to π, for the given sequence of lifted headings. [PolygonFlow](Billiards/PolygonFlow.lean) proves the rational obstruction and the characterization of the invariant functions under the chart hypotheses. [Return.lean](Billiards/Return.lean) proves the first-return obstruction on a flight strip under the suspension laws and vanishing of the corresponding flow eigenspace.
 
 ## Convex polytopes
 
@@ -43,6 +52,15 @@ In particular, the proof takes a weak limit against a fixed coarse input before 
 * [Piston.lean](Billiards/Piston.lean) proves the equal-mass criterion for finiteness of the piston reflection group, the regular simplex pair obstruction and a finite test using an eleven-element Gram alphabet.
 * [Velocity.lean](Billiards/Velocity.lean) relates transitivity to invariant functions, and proves the ergodicity criterion under the finite-word and spatial factorization hypotheses. [Horizontal.lean](Billiards/Horizontal.lean) gives the moment calculation and the horizontal derivative recovery formula.
 
+* [Polytope](Billiards/Polytope.lean) constructs the normalized Liouville measure on the interior times the unit sphere. [Invariants](Billiards/Invariants.lean) gives the unique L² angular representative fixed by the closed group. [Sphere](Billiards/Sphere.lean) realizes the transverse covariance identity with normalized spherical area.
+* [LocalConstancy](Billiards/LocalConstancy.lean) proves that vanishing spatial weak derivatives imply almost everywhere constancy on a connected chart. [Spatial](Billiards/Spatial.lean) and [Interior](Billiards/Interior.lean) pass from chart data to velocity factorization, comparing the two open sides of each facet.
+
+## Local analysis and geometry
+
+* [Tubes](Billiards/Tubes.lean) treats bounded codimension-two pieces and cone charts. [Regular](Billiards/Regular.lean) derives almost-everywhere completeness and measure preservation from local survival estimates and quadratic tube bounds.
+* [Fourier](Billiards/Fourier.lean) proves orthogonal reconstruction for a strongly continuous unitary circle action. [Graph](Billiards/Graph.lean) proves integration by parts, mixed derivative commutation and the energy identity on a flat chart and its graph closure.
+* [Schur](Billiards/Schur.lean) and [Mollifier](Billiards/Mollifier.lean) give the local kernel estimates, derivative bounds and convergence of Euclidean smoothing on tests.
+
 ## Remaining work
 
-The concrete metric doubles and frame lifts still have to be constructed and connected to the physical flow. This includes the regular atlas, the singular tube bound on the double, the local convolution and integration-by-parts rules in `Calculus`, and the identification of its weak kernel with spatially constant velocity data. The proof of ergodicity of the synchronous product must also be connected to the physical Koopman representation. Individual return, angle and reflection theorems do not discharge those steps.
+Construct the regular double or frame lift and its charts for each physical table. Verify the local flow laws, the comparison of the singular radius with the tubular models and the correspondence between seam crossings and physical collisions. Assemble the chart estimates into the global operators in `Calculus`, including its commutation and two-scale exchange identities. Identify flatness in that calculus with the spatial test identities for the actual lift. The individual lemmas above establish parts of these steps under their stated hypotheses.
