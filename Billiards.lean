@@ -30,7 +30,12 @@ import Billiards.Fourier
 import Billiards.Frame
 import Billiards.FrameAction
 import Billiards.FrameChart
+import Billiards.FrameDescent
+import Billiards.FrameFold
 import Billiards.FrameMoment
+import Billiards.FrameSection
+import Billiards.FrameSpace
+import Billiards.FrameSymmetry
 import Billiards.Graph
 import Billiards.GraphApproximation
 import Billiards.Grid
@@ -55,6 +60,7 @@ import Billiards.Overlap
 import Billiards.Parallel
 import Billiards.PartialFlight
 import Billiards.Patching
+import Billiards.PhaseExtension
 import Billiards.Piston
 import Billiards.PlaneDevelopment
 import Billiards.Polygon
@@ -68,10 +74,12 @@ import Billiards.Polyhedron
 import Billiards.Polytope
 import Billiards.PolytopeCore
 import Billiards.PolytopeFlow
+import Billiards.PolytopeModel
 import Billiards.Product
 import Billiards.Projection
 import Billiards.Reflection
 import Billiards.Regular
+import Billiards.RegularFaces
 import Billiards.Return
 import Billiards.Rigidity
 import Billiards.Rotation
@@ -94,6 +102,8 @@ import Billiards.Tubes
 import Billiards.Twist
 import Billiards.Velocity
 import Billiards.Vertices
+import Billiards.WallFlow
+import Billiards.WallMeasure
 import Billiards.WeakMixing
 import Billiards.ZeroJet
 

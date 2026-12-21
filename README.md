@@ -11,7 +11,7 @@ This repository accompanies two manuscripts by Xiyu Hu.
 | --- | --- | --- |
 | Cone-surface point spectrum, an isometry at frequency zero, and the holonomy criterion | [Cone.DiskGeometry.criterion](Billiards/Conical.lean) | Oriented flat disks with a uniform radius comparison, polar tip charts, paths with aligned frames, and the local regularization and smooth core estimates |
 | Polygonal point spectrum, rational obstruction and the irrational-angle criterion | [Polygon.Double.Boundary.criterion](Billiards/PolygonSpace.lean) | Open edges and half-plane disks, side headings, short straight flights with deck symmetry and volume control, smoothing and oriented core derivatives |
-| Polytope point spectrum and the five equivalent conditions | [Polytope.Facet.criterion_of_straight](Billiards/FacetFlight.lean) | A measured lift, local volume control, straight developed paths with the prescribed base and initial velocity, smoothing data and a compatible atlas on the core |
+| Polytope point spectrum and the five equivalent conditions | [Polytope.Wall.Model.criterion](Billiards/PolytopeModel.lean) | A countable flat frame atlas with static folding and transition formulas on the metric double, smoothing data and local core readings |
 
 The entry points in [Theorems](Billiards/Theorems.lean) take one untwisted smoothing construction. [Twist](Billiards/Twist.lean) derives the operators and graph identities at every real frequency. [ConeCore](Billiards/ConeCore.lean), [PolygonCore](Billiards/PolygonCore.lean) and [PolytopeCore](Billiards/PolytopeCore.lean) show how the chart tests enter each argument.
 
@@ -67,6 +67,10 @@ In particular, the proof takes a weak limit against a fixed coarse input before 
 
 ## Convex polytopes
 
+[RegularFaces](Billiards/RegularFaces.lean) obtains the open facets from irredundant half-space constraints and proves that their union with the interior is the complement of the skeleton in the table. [FrameSpace](Billiards/FrameSpace.lean) builds a metric double with continuous, injective unfolded facet parametrizations. [WallMeasure](Billiards/WallMeasure.lean) gives each sheet half the normalized frame law and proves the exact physical projection formula. [FrameSection](Billiards/FrameSection.lean) makes a measurable choice of the transverse column.
+
+[FrameFold](Billiards/FrameFold.lean) derives the short-flight and initial-velocity laws from static charts. [FrameDescent](Billiards/FrameDescent.lean) and [FrameSymmetry](Billiards/FrameSymmetry.lean) control changes of frame and sheet. In [WallFlow](Billiards/WallFlow.lean), `Model.project_flow` proves that both sheets and every choice of transverse vector project to the same physical trajectory. [PhaseExtension](Billiards/PhaseExtension.lean) constructs physical and reflected L² representatives. [PolytopeModel](Billiards/PolytopeModel.lean) uses them for the core tests.
+
 * [Reflection](Billiards/Reflection.lean) and [Rotation](Billiards/Rotation.lean) prove the equivalence of conditions (3), (4) and (5) of the polytope theorem. The proof of `reflection_criterion` includes the generation of the full orthogonal group from an infinite group and a connected normal graph.
 * [Piston.lean](Billiards/Piston.lean) proves the equal-mass criterion for finiteness of the piston reflection group, the regular simplex pair obstruction and a finite test using an eleven-element Gram alphabet.
 * [Velocity.lean](Billiards/Velocity.lean) relates transitivity to invariant functions, and proves the ergodicity criterion under the finite-word and spatial factorization hypotheses. [Horizontal.lean](Billiards/Horizontal.lean) gives the moment calculation and the horizontal derivative recovery formula.
@@ -90,6 +94,6 @@ In particular, the proof takes a weak limit against a fixed coarse input before 
 
 ## Remaining work
 
-For an arbitrary cone metric, one still needs to construct the measured disk and tip charts, prove uniform clearance from chart boundaries and align frames along paths from a base chart. For polygons, the glued metric model still needs a full atlas of short developments with volume control and deck compatibility. For higher dimensions, the required measured frame lift and facet developments remain to be constructed from the half-space presentation.
+For an arbitrary cone metric, one still needs to construct the measured disk and tip charts, prove uniform clearance from chart boundaries and align frames along paths from a base chart. For polygons, the glued metric model still needs a full atlas of short developments with volume control and deck compatibility. In higher dimensions the measured frame double and its physical projection are constructed. It remains to exhibit the countable flat atlas used by the model, with its uniform scale, coordinate measures, fiber transitions and folding formulas, for every half-space presentation covered by the paper.
 
 On the analytic side, local spatial regularizers have to be glued through chart transitions on the actual bundles. Their transport derivative, the density of supported smooth inputs and the graph relations must be checked for that construction. The appendix arguments and examples have partial coverage.
