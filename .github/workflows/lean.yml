@@ -1,14 +1,6 @@
 name: Lean build
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - '**/*.lean'
-      - 'lean-toolchain'
-      - 'lakefile.toml'
-      - 'lake-manifest.json'
-      - '.github/workflows/lean.yml'
   workflow_dispatch:
 
 permissions:
