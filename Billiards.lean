@@ -8,11 +8,15 @@ import Billiards.Cone
 import Billiards.ConeCore
 import Billiards.Covariance
 import Billiards.Cutoff
+import Billiards.Double
 import Billiards.Energy
+import Billiards.Exchange
+import Billiards.Facet
 import Billiards.Factor
 import Billiards.Field
 import Billiards.Fourier
 import Billiards.Frame
+import Billiards.FrameMoment
 import Billiards.Graph
 import Billiards.Grid
 import Billiards.Holonomy
@@ -41,6 +45,7 @@ import Billiards.Polytope
 import Billiards.PolytopeCore
 import Billiards.PolytopeFlow
 import Billiards.Product
+import Billiards.Projection
 import Billiards.Reflection
 import Billiards.Regular
 import Billiards.Return
@@ -56,9 +61,12 @@ import Billiards.Spectrum
 import Billiards.Sphere
 import Billiards.Support
 import Billiards.Tail
+import Billiards.Theorems
 import Billiards.Transfer
 import Billiards.Tubes
+import Billiards.Twist
 import Billiards.Velocity
+import Billiards.Vertices
 import Billiards.WeakMixing
 import Billiards.ZeroJet
 
