@@ -1,12 +1,14 @@
 import Billiards.Angular
 import Billiards.AngularKernel
 import Billiards.Applications
+import Billiards.Assembly
 import Billiards.AtlasAction
 import Billiards.Averages
 import Billiards.Bilinear
 import Billiards.Billiard
 import Billiards.BundleKernel
 import Billiards.Calculus
+import Billiards.Clearance
 import Billiards.Compactness
 import Billiards.Compass
 import Billiards.Cone
@@ -20,6 +22,7 @@ import Billiards.Development
 import Billiards.Double
 import Billiards.Energy
 import Billiards.Exchange
+import Billiards.FaceRay
 import Billiards.Facet
 import Billiards.FacetFlight
 import Billiards.Factor
@@ -42,6 +45,7 @@ import Billiards.Grid
 import Billiards.Holonomy
 import Billiards.Horizontal
 import Billiards.Interior
+import Billiards.InteriorBall
 import Billiards.Invariants
 import Billiards.Itineraries
 import Billiards.Jets
@@ -57,6 +61,13 @@ import Billiards.Mesh
 import Billiards.Mixing
 import Billiards.Mollifier
 import Billiards.Overlap
+import Billiards.Panel
+import Billiards.PanelChange
+import Billiards.PanelCore
+import Billiards.PanelCover
+import Billiards.PanelDeck
+import Billiards.PanelFold
+import Billiards.PanelMetric
 import Billiards.Parallel
 import Billiards.PartialFlight
 import Billiards.Patching
@@ -64,6 +75,7 @@ import Billiards.PhaseExtension
 import Billiards.Piston
 import Billiards.PlaneDevelopment
 import Billiards.Polygon
+import Billiards.PolygonAtlas
 import Billiards.PolygonCharts
 import Billiards.PolygonCore
 import Billiards.PolygonFlow
@@ -77,6 +89,7 @@ import Billiards.PolytopeFlow
 import Billiards.PolytopeModel
 import Billiards.Product
 import Billiards.Projection
+import Billiards.Realization
 import Billiards.Reflection
 import Billiards.Regular
 import Billiards.RegularFaces
@@ -104,7 +117,12 @@ import Billiards.Velocity
 import Billiards.Vertices
 import Billiards.WallFlow
 import Billiards.WallMeasure
+import Billiards.WallTopology
+import Billiards.WallTransitions
+import Billiards.WallVolume
 import Billiards.WeakMixing
+import Billiards.Window
+import Billiards.WindowAtlas
 import Billiards.ZeroJet
 
 /-! Import the checked analysis and geometry modules for both papers. -/

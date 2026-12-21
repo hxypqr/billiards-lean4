@@ -5,13 +5,14 @@ This repository accompanies two manuscripts by Xiyu Hu.
 1. *Weak Mixing of Polygonal Billiards and Spectral Rigidity of Euclidean Cone Surfaces*
 2. *Weak Mixing of Billiards in Convex Polytopes*
 
-**Proof status.** The spectral criteria in the two papers have conditional Lean proofs. The hypotheses on a geometric realization of the billiard flow remain open in this project. In particular, this is not an end-to-end verification of either manuscript.
+**Proof status.** For a bounded full-dimensional convex polytope given by irredundant half-spaces, Lean constructs the physical flow and proves the necessary group conditions for ergodicity and weak mixing. The converse and the full spectral criteria in both manuscripts remain conditional. Neither paper has been verified end to end.
 
 | Main result | Lean entry point | Inputs still required |
 | --- | --- | --- |
 | Cone-surface point spectrum, an isometry at frequency zero, and the holonomy criterion | [Cone.DiskGeometry.criterion](Billiards/Conical.lean) | Oriented flat disks with a uniform radius comparison, polar tip charts, paths with aligned frames, and the local regularization and smooth core estimates |
-| Polygonal point spectrum, rational obstruction and the irrational-angle criterion | [Polygon.Double.Boundary.criterion](Billiards/PolygonSpace.lean) | Open edges and half-plane disks, side headings, short straight flights with deck symmetry and volume control, smoothing and oriented core derivatives |
-| Polytope point spectrum and the five equivalent conditions | [Polytope.Wall.Model.criterion](Billiards/PolytopeModel.lean) | A countable flat frame atlas with static folding and transition formulas on the metric double, smoothing data and local core readings |
+| Polygonal point spectrum, rational obstruction and the irrational-angle criterion | [Polygon.Double.Boundary.Compatible.criterion](Billiards/PolygonAtlas.lean) | Polygonal edge and heading data, a compatible measured planar atlas with a finite nonempty vertex set, smoothing and oriented core derivatives |
+| Polytope flow, Liouville invariance, finite reflection words and necessary conditions | [Polytope.Presentation.dynamics, collisions, necessary, graph_of_weakMixing](Billiards/Realization.lean) | A bounded finite irredundant presentation with unit normals, nonempty interior and dimension at least two |
+| Polytope point spectrum and the five equivalent conditions | [Polytope.Presentation.criterion](Billiards/Realization.lean) | The same presentation, a regularization of the untwisted flow and the core chart identities on the selected windows |
 
 The entry points in [Theorems](Billiards/Theorems.lean) take one untwisted smoothing construction. [Twist](Billiards/Twist.lean) derives the operators and graph identities at every real frequency. [ConeCore](Billiards/ConeCore.lean), [PolygonCore](Billiards/PolygonCore.lean) and [PolytopeCore](Billiards/PolytopeCore.lean) show how the chart tests enter each argument.
 
@@ -65,7 +66,13 @@ In particular, the proof takes a weak limit against a fixed coarse input before 
 
 [Double](Billiards/Double.lean) constructs the equal-weight measure on the two sheets, the folding map and measure bounds for edge charts from local half-plane disks. [Vertices](Billiards/Vertices.lean) derives the tube bound from Euclidean distance to a finite vertex set. The two open sheets describe the measure. [Seam](Billiards/Seam.lean) derives the collision law from a straight segment in a disk. [PolygonRegularity](Billiards/PolygonRegularity.lean) recovers Cartesian derivatives from the two oriented directions. [Billiard](Billiards/Billiard.lean) folds the maximal trajectory and proves independence of the initial sheet under local deck symmetry. [PolygonSpace](Billiards/PolygonSpace.lean) realizes the glued space as a metric subspace with a continuous sheet involution. The two representations at an open edge agree exactly under reflection. The seam is closed and null, and the unfolded edge charts are continuous and injective.
 
+[PolygonAtlas](Billiards/PolygonAtlas.lean) uses static local coordinate changes on both sheets and at open edges to recover the deck symmetry and straight flights. With a compatible measured atlas and a finite nonempty vertex set, it proves the physical flow laws and finite reflection words independently of the smoothing argument.
+
 ## Convex polytopes
+
+[Realization](Billiards/Realization.lean) starts from a finite family of inequalities and constructs the measured billiard. `Presentation.dynamics` gives measure preservation for each time, the group laws almost everywhere and strong continuity on L². For each fixed time, `collisions` expresses the final velocity by a finite list of reflections for almost every initial state. `necessary` deduces sphere transitivity, density in the orthogonal group, infinitude and connectivity from ergodicity. In particular, a finite reflection group or a disconnected facet graph rules out weak mixing.
+
+[Clearance](Billiards/Clearance.lean) bounds chart sizes below by a fixed fraction of the distance to the skeleton. [PanelCover](Billiards/PanelCover.lean) chooses a countable cover preserved by sheet exchange. [WallTopology](Billiards/WallTopology.lean), [WallTransitions](Billiards/WallTransitions.lean) and [WallVolume](Billiards/WallVolume.lean) supply unfolded neighborhoods and their coordinate laws. [Assembly](Billiards/Assembly.lean) combines the measured windows, transitions, metric estimates and folding formulas into the frame atlas. [PanelCore](Billiards/PanelCore.lean) proves the change of variables and selects interior and facet readings once the core chart identities are supplied.
 
 [RegularFaces](Billiards/RegularFaces.lean) obtains the open facets from irredundant half-space constraints and proves that their union with the interior is the complement of the skeleton in the table. [FrameSpace](Billiards/FrameSpace.lean) builds a metric double with continuous, injective unfolded facet parametrizations. [WallMeasure](Billiards/WallMeasure.lean) gives each sheet half the normalized frame law and proves the exact physical projection formula. [FrameSection](Billiards/FrameSection.lean) makes a measurable choice of the transverse column.
 
@@ -94,6 +101,6 @@ In particular, the proof takes a weak limit against a fixed coarse input before 
 
 ## Remaining work
 
-For an arbitrary cone metric, one still needs to construct the measured disk and tip charts, prove uniform clearance from chart boundaries and align frames along paths from a base chart. For polygons, the glued metric model still needs a full atlas of short developments with volume control and deck compatibility. In higher dimensions the measured frame double and its physical projection are constructed. It remains to exhibit the countable flat atlas used by the model, with its uniform scale, coordinate measures, fiber transitions and folding formulas, for every half-space presentation covered by the paper.
+For an arbitrary cone metric, one still needs to construct the measured disk and tip charts, prove uniform clearance from chart boundaries and align frames along paths from a base chart. For general polygons, the glued metric model still needs a compatible measured atlas of short developments. For convex polytopes the atlas construction is complete under the hypotheses of `Presentation`.
 
 On the analytic side, local spatial regularizers have to be glued through chart transitions on the actual bundles. Their transport derivative, the density of supported smooth inputs and the graph relations must be checked for that construction. The appendix arguments and examples have partial coverage.
