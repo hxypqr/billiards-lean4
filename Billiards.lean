@@ -1,4 +1,25 @@
-/-! A first check on two disjoint copies of a set, before gluing their boundaries. -/
+import Billiards.Angular
+import Billiards.Averages
+import Billiards.Bilinear
+import Billiards.Calculus
+import Billiards.Compactness
+import Billiards.Cutoff
+import Billiards.Energy
+import Billiards.Field
+import Billiards.Grid
+import Billiards.Horizontal
+import Billiards.Koopman
+import Billiards.Piston
+import Billiards.Polygon
+import Billiards.Reflection
+import Billiards.Return
+import Billiards.Rigidity
+import Billiards.Rotation
+import Billiards.Spectral
+import Billiards.Transfer
+import Billiards.Velocity
+
+/-! Import the checked analysis and geometry modules for both papers. -/
 
 namespace Billiards
 
