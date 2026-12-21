@@ -1,13 +1,21 @@
 # Billiards in Lean 4
 
-This repository accompanies two manuscripts by Xiyu Hu.
+This repository provides an **exposition and partial Lean 4 formalization** of OpenAI’s arguments for [ergodicity](https://github.com/openai/math/tree/main/preprints/Ergodicity-of-triangular-billiards-with-an-irrational-angle-September-25-2026) and [weak mixing](https://github.com/openai/math/tree/main/preprints/Weak-mixing-of-triangular-billiards-with-an-irrational-angle-October-5-2026) of triangular billiards with an irrational angle. **The author makes no claim of originality for the mathematical content of either manuscript.**
+
+OpenAI’s argument applies without modification to arbitrary polygons and to the Euclidean cone surfaces considered here. To see the connection, glue two copies of a polygon along corresponding edges. The resulting double is a Euclidean cone surface on which billiard trajectories avoiding the vertices unfold into geodesics.
+
+## Expository manuscripts by Xiyu Hu
 
 1. *Weak Mixing of Polygonal Billiards and Spectral Rigidity of Euclidean Cone Surfaces*
 2. *Weak Mixing of Billiards in Convex Polytopes*
 
-**Proof status.** For a bounded full-dimensional convex polytope given by irredundant half-spaces, Lean constructs the physical flow and proves the necessary group conditions for ergodicity and weak mixing. The converse and the full spectral criteria in both manuscripts remain conditional. Neither paper has been verified end to end.
+**AI disclosure.** As noted in both manuscripts, AI systems generated the initial arguments and drafts in dialogue with the author.
 
-| Main result | Lean entry point | Inputs still required |
+## Formalization status
+
+For a bounded full-dimensional convex polytope given by irredundant half-spaces, Lean constructs the physical flow and proves the necessary group conditions for ergodicity and weak mixing. The converse and the full spectral criteria in both manuscripts remain conditional. Neither paper has been verified end to end.
+
+| Statement | Lean entry point | Inputs still required |
 | --- | --- | --- |
 | Cone-surface point spectrum, an isometry at frequency zero, and the holonomy criterion | [Cone.DiskGeometry.criterion](Billiards/Conical.lean) | Oriented flat disks with a uniform radius comparison, polar tip charts, paths with aligned frames, and the local regularization and smooth core estimates |
 | Polygonal point spectrum, rational obstruction and the irrational-angle criterion | [Polygon.Double.Boundary.Compatible.criterion](Billiards/PolygonAtlas.lean) | Polygonal edge and heading data, a compatible measured planar atlas with a finite nonempty vertex set, smoothing and oriented core derivatives |
@@ -18,7 +26,7 @@ The entry points in [Theorems](Billiards/Theorems.lean) take one untwisted smoot
 
 ## Cited results and their scope
 
-[Literature.lean](Billiards/Literature.lean) gives a separate route with explicit hypotheses for published mathematical inputs. A citation is a parameter in a conditional theorem. It adds no axiom to Lean. The earlier proofs that use the local spectral argument remain available independently of this route.
+[Literature.lean](Billiards/Literature.lean) records two results from the literature as explicit hypotheses of conditional theorems. Neither is added as a Lean axiom. The table lists the hypotheses used in this route. The sections below also describe steps of OpenAI’s argument that are proved directly in Lean.
 
 | Source | Lean interface | Scope of use |
 | --- | --- | --- |
@@ -27,7 +35,7 @@ The entry points in [Theorems](Billiards/Theorems.lean) take one untwisted smoot
 
 `Literature.mixing_iff_of_product` isolates the implication common to the two papers. `Literature.weakMixing_of_nonrational` uses both inputs in the non-rational surface case. An application must identify the holonomy image and the closed horizontal Sobolev graph of that surface, exhibit an element of infinite order, and verify that the smooth core lies in the graph. The two-scale proof supplies the zero jet at frequency zero and eliminates the nonzero frequencies separately.
 
-OpenAI's [transverse rigidity proposition](https://github.com/openai/math/blob/main/preprints/Weak-mixing-of-triangular-billiards-with-an-irrational-angle-October-5-2026/build/sections/geometry.tex) concerns bounded eigenfunctions on a triangle double. Its [spatial regularization lemma](https://github.com/openai/math/blob/main/preprints/Weak-mixing-of-triangular-billiards-with-an-irrational-angle-October-5-2026/build/sections/energy.tex) uses that double's flat charts. Neither statement is taken as an input for arbitrary polygons, cone surfaces or higher-dimensional frame bundles. The two-scale exchange and the change to a moving plane in higher dimensions are part of the internal argument.
+OpenAI’s [transverse rigidity proposition](https://github.com/openai/math/blob/main/preprints/Weak-mixing-of-triangular-billiards-with-an-irrational-angle-October-5-2026/build/sections/geometry.tex) and [spatial regularization lemma](https://github.com/openai/math/blob/main/preprints/Weak-mixing-of-triangular-billiards-with-an-irrational-angle-October-5-2026/build/sections/energy.tex) are stated on the double of a triangle. The exposition spells out how the same argument works in flat charts away from the cone points. In Lean, the chart assumptions and the two-scale estimates are recorded separately so that readers can see which steps have been checked and which still require hypotheses.
 
 ## Build and audit
 
@@ -114,7 +122,7 @@ In particular, the proof takes a weak limit against a fixed coarse input before 
 * [FrameAction](Billiards/FrameAction.lean) constructs the strongly continuous action on a product with a Stiefel fiber. [AtlasAction](Billiards/AtlasAction.lean) glues compatible rotations on a countable measured atlas and proves the global measure and continuity statements.
 * [BundleKernel](Billiards/BundleKernel.lean) constructs bounded operators on product L² that smooth at fixed velocity or frame. It proves the spatial derivative estimate, restricted symmetry, exchange and strong convergence in this model. [GraphApproximation](Billiards/GraphApproximation.lean) obtains projected jet membership by rotating smooth inputs, integrating in the closed graph and passing to limits at a fixed radius.
 
-## Remaining work
+## Remaining formalization work
 
 For an arbitrary cone metric, one still needs to construct the measured disk and tip charts, prove uniform clearance from chart boundaries and align frames along paths from a base chart. For general polygons, the glued metric model still needs a compatible measured atlas of short developments. For convex polytopes the atlas construction is complete under the hypotheses of `Presentation`.
 

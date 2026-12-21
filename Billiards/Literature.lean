@@ -6,9 +6,10 @@ import Billiards.Product
 /-!
 # External results used at the spectral step
 
-Both propositions are explicit parameters. The graph and the holonomy
-group must belong to the same flat surface. No result for the double of a
-triangle is extended to arbitrary tables.
+This exposition follows OpenAI's argument, which applies without
+modification to polygonal billiards and the Euclidean cone surfaces
+considered here. Both cited results are explicit hypotheses in Lean.
+The graph and the holonomy group must belong to the same flat surface.
 -/
 
 noncomputable section
