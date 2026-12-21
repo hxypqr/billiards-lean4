@@ -33,6 +33,7 @@ import Billiards.Fourier
 import Billiards.Frame
 import Billiards.FrameAction
 import Billiards.FrameChart
+import Billiards.FrameCut
 import Billiards.FrameDescent
 import Billiards.FrameFold
 import Billiards.FrameMoment
@@ -52,6 +53,7 @@ import Billiards.Jets
 import Billiards.Kernel
 import Billiards.Koopman
 import Billiards.Lift
+import Billiards.Literature
 import Billiards.LocalAnalysis
 import Billiards.LocalConstancy
 import Billiards.LocalFlight
@@ -89,6 +91,7 @@ import Billiards.PolytopeFlow
 import Billiards.PolytopeModel
 import Billiards.Product
 import Billiards.Projection
+import Billiards.RadialChange
 import Billiards.Realization
 import Billiards.Reflection
 import Billiards.Regular
@@ -98,10 +101,13 @@ import Billiards.Rigidity
 import Billiards.Rotation
 import Billiards.Schur
 import Billiards.Seam
+import Billiards.SectionExistence
+import Billiards.SectionNorm
 import Billiards.Sections
 import Billiards.Skeleton
 import Billiards.Smoothing
 import Billiards.Spatial
+import Billiards.SpatialCore
 import Billiards.Spectral
 import Billiards.Spectrum
 import Billiards.Sphere
@@ -123,6 +129,9 @@ import Billiards.WallVolume
 import Billiards.WeakMixing
 import Billiards.Window
 import Billiards.WindowAtlas
+import Billiards.WindowRead
+import Billiards.WindowRotation
+import Billiards.WindowSections
 import Billiards.ZeroJet
 
 /-! Import the checked analysis and geometry modules for both papers. -/

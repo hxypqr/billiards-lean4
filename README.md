@@ -12,9 +12,22 @@ This repository accompanies two manuscripts by Xiyu Hu.
 | Cone-surface point spectrum, an isometry at frequency zero, and the holonomy criterion | [Cone.DiskGeometry.criterion](Billiards/Conical.lean) | Oriented flat disks with a uniform radius comparison, polar tip charts, paths with aligned frames, and the local regularization and smooth core estimates |
 | Polygonal point spectrum, rational obstruction and the irrational-angle criterion | [Polygon.Double.Boundary.Compatible.criterion](Billiards/PolygonAtlas.lean) | Polygonal edge and heading data, a compatible measured planar atlas with a finite nonempty vertex set, smoothing and oriented core derivatives |
 | Polytope flow, Liouville invariance, finite reflection words and necessary conditions | [Polytope.Presentation.dynamics, collisions, necessary, graph_of_weakMixing](Billiards/Realization.lean) | A bounded finite irredundant presentation with unit normals, nonempty interior and dimension at least two |
-| Polytope point spectrum and the five equivalent conditions | [Polytope.Presentation.criterion](Billiards/Realization.lean) | The same presentation, a regularization of the untwisted flow and the core chart identities on the selected windows |
+| Polytope point spectrum and the five equivalent conditions | [Polytope.Presentation.criterion_of_approximation](Billiards/SpatialCore.lean) | The same presentation, approximation and operator estimates for untwisted spatial smoothing, and the two classical derivatives on its core |
 
 The entry points in [Theorems](Billiards/Theorems.lean) take one untwisted smoothing construction. [Twist](Billiards/Twist.lean) derives the operators and graph identities at every real frequency. [ConeCore](Billiards/ConeCore.lean), [PolygonCore](Billiards/PolygonCore.lean) and [PolytopeCore](Billiards/PolytopeCore.lean) show how the chart tests enter each argument.
+
+## Cited results and their scope
+
+[Literature.lean](Billiards/Literature.lean) gives a separate route with explicit hypotheses for published mathematical inputs. A citation is a parameter in a conditional theorem. It adds no axiom to Lean. The earlier proofs that use the local spectral argument remain available independently of this route.
+
+| Source | Lean interface | Scope of use |
+| --- | --- | --- |
+| OpenAI, *Weak mixing of triangular billiards with an irrational angle*, [general spectral lemma in the final section](https://github.com/openai/math/blob/main/preprints/Weak-mixing-of-triangular-billiards-with-an-irrational-angle-October-5-2026/build/sections/conclusion.tex) | `Literature.ProductLemma` | A standard probability space and a measure-preserving flow with strongly continuous Koopman group. Constancy of every complex L² eigenfunction implies ergodicity of the synchronous product. |
+| Forni and Moll, [Corollary 4.2](https://arxiv.org/pdf/2510.18128#page=13) | `Literature.RegularKernel` | Only the unrotated direction is used. On the unit tangent bundle of the flat surface with non-rational holonomy, a horizontal Sobolev function annihilated by X is constant. The graph records the function and both horizontal derivatives. |
+
+`Literature.mixing_iff_of_product` isolates the implication common to the two papers. `Literature.weakMixing_of_nonrational` uses both inputs in the non-rational surface case. An application must identify the holonomy image and the closed horizontal Sobolev graph of that surface, exhibit an element of infinite order, and verify that the smooth core lies in the graph. The two-scale proof supplies the zero jet at frequency zero and eliminates the nonzero frequencies separately.
+
+OpenAI's [transverse rigidity proposition](https://github.com/openai/math/blob/main/preprints/Weak-mixing-of-triangular-billiards-with-an-irrational-angle-October-5-2026/build/sections/geometry.tex) concerns bounded eigenfunctions on a triangle double. Its [spatial regularization lemma](https://github.com/openai/math/blob/main/preprints/Weak-mixing-of-triangular-billiards-with-an-irrational-angle-October-5-2026/build/sections/energy.tex) uses that double's flat charts. Neither statement is taken as an input for arbitrary polygons, cone surfaces or higher-dimensional frame bundles. The two-scale exchange and the change to a moving plane in higher dimensions are part of the internal argument.
 
 ## Build and audit
 
@@ -85,6 +98,8 @@ In particular, the proof takes a weak limit against a fixed coarse input before 
 * [LocalConstancy](Billiards/LocalConstancy.lean) proves that vanishing spatial weak derivatives imply almost everywhere constancy on a connected chart. [Spatial](Billiards/Spatial.lean) and [Interior](Billiards/Interior.lean) pass from chart data to velocity factorization, comparing the two open sides of each facet.
 * [Facet](Billiards/Facet.lean) constructs positive-volume half-balls and the measure-preserving affine reflection from an irredundant facet constraint. [Projection](Billiards/Projection.lean) projects invariant frame probability to spherical probability. [FrameMoment](Billiards/FrameMoment.lean) proves the transverse second moment for all integrable first-column weights, and horizontal recovery for that frame law. [FrameChart](Billiards/FrameChart.lean) constructs the averaging operator and derives the core tests from directional derivatives in a frame chart.
 * [FacetFlight](Billiards/FacetFlight.lean) uses distance to the actual skeleton as the singular radius and derives its Lipschitz bound across a collision. The velocity law near a facet follows from a straight development and the interior initial velocity. [Polyhedron](Billiards/Polyhedron.lean) applies it to the continued flight.
+
+[WindowSections](Billiards/WindowSections.lean) restricts a vector to a measured window and takes its L² sections. [WindowRotation](Billiards/WindowRotation.lean) compares the global frame action with the fiber rotations. [FrameCut](Billiards/FrameCut.lean) proves that angular projection preserves the skeleton cutoff. [RadialChange](Billiards/RadialChange.lean) gives an explicit normalized radial kernel and its coordinate-change identities. [SpatialCore](Billiards/SpatialCore.lean) uses the resulting canonical readings and reduces the remaining chart tests to the two directional derivatives of one local representative.
 
 ## Local analysis and geometry
 
