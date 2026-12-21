@@ -10,8 +10,8 @@ This repository accompanies two manuscripts by Xiyu Hu.
 | Main result | Lean entry point | Inputs still required |
 | --- | --- | --- |
 | Cone-surface point spectrum, an isometry at frequency zero, and the holonomy criterion | [Cone.main](Billiards/Theorems.lean) | Regular local flow, tube control, a transported angular coordinate with transition charts, and smoothing data with a classical core |
-| Polygonal point spectrum, rational obstruction and the irrational-angle criterion | [Polygon.Double.Sheets.main](Billiards/Vertices.lean) | Two sheet embeddings, half-plane neighborhoods, side headings, local flow and seam laws, distance comparison, smoothing data and classical core derivatives |
-| Polytope point spectrum and the five equivalent conditions | [Polytope.main](Billiards/Theorems.lean) | A lifted local flow, folding and seam laws, radius comparison, smoothing data and a compatible atlas on the core |
+| Polygonal point spectrum, rational obstruction and the irrational-angle criterion | [Polygon.Double.Sheets.criterion_of_launch](Billiards/Billiard.lean) | Sheets and half-plane disks, side headings, short straight flights with local symmetry and volume control, radius comparison, smoothing and oriented core derivatives |
+| Polytope point spectrum and the five equivalent conditions | [Polytope.criterion_of_launch](Billiards/Polyhedron.lean) | A lift and short flight rule, local volume and facet laws, radius comparison, smoothing data and a compatible atlas on the core |
 
 The entry points in [Theorems](Billiards/Theorems.lean) take one untwisted smoothing construction. [Twist](Billiards/Twist.lean) derives the operators and graph identities at every real frequency. [ConeCore](Billiards/ConeCore.lean), [PolygonCore](Billiards/PolygonCore.lean) and [PolytopeCore](Billiards/PolytopeCore.lean) show how the chart tests enter each argument.
 
@@ -45,6 +45,12 @@ In particular, the proof takes a weak limit against a fixed coarse input before 
 
 [Product](Billiards/Product.lean) defines weak mixing by ergodicity of the synchronous product. [Mixing](Billiards/Mixing.lean) proves its equivalence to ergodicity for a strongly continuous probability flow with separable L² and no nonzero time frequencies. The argument passes from an invariant event to equivariant [sections](Billiards/Sections.lean), then to a [compact covariance operator](Billiards/Covariance.lean) on [centered functions](Billiards/MeanZero.lean). The [spectral argument](Billiards/WeakMixing.lean) rules out a nonzero such operator. [Factor](Billiards/Factor.lean) descends the dynamics from the double.
 
+## From short flights to the physical time maps
+
+[Continuation](Billiards/Continuation.lean) constructs a maximal trajectory by joining compatible short arcs. On a Hausdorff space two continuations agree on their common interval. [Mesh](Billiards/Mesh.lean) proves that a sufficiently fine uniform subdivision follows every surviving trajectory. [PartialFlight](Billiards/PartialFlight.lean) and [Survival](Billiards/Survival.lean) transfer measurability and the measure bound from short steps to arbitrary surviving times. The time maps are extended by the identity after exit.
+
+[Development](Billiards/Development.lean) proves the local volume formula by translating position at fixed direction or frame. [LocalFlight](Billiards/LocalFlight.lean) deduces the required short-step control from local developments. [Lift](Billiards/Lift.lean) proves that compatible choices of lift give the same projected trajectory. The geometry of each lift and the short-step law still have to be supplied.
+
 ## Oriented Euclidean cone surfaces
 
 [Overlap](Billiards/Overlap.lean) propagates angular data on overlaps of positive area and along chains of flat charts. [Parallel](Billiards/Parallel.lean) constructs the isometric pullback on the holonomy-invariant subspace. [Cone](Billiards/Cone.lean) proves surjectivity, with the formula for the resulting linear isometry. [Holonomy](Billiards/Holonomy.lean) proves that only constants are fixed exactly when the rotation subgroup is dense, equivalently infinite.
@@ -55,7 +61,7 @@ In particular, the proof takes a weak limit against a fixed coarse input before 
 
 [PolygonCharts](Billiards/PolygonCharts.lean) obtains angularity from spatial test identities in planar charts, including a chart across each edge. [PolygonTable](Billiards/PolygonTable.lean) derives both angular measure class statements and specializes the argument to normalized area times angular Haar measure.
 
-[Double](Billiards/Double.lean) constructs the equal-weight measure on the two sheets, the folding map and measure bounds for edge charts from local half-plane disks. [Vertices](Billiards/Vertices.lean) derives the tube bound from Euclidean distance to a finite vertex set. The two open sheets describe the measure. Continuity of the flow through a seam requires the glued geometry.
+[Double](Billiards/Double.lean) constructs the equal-weight measure on the two sheets, the folding map and measure bounds for edge charts from local half-plane disks. [Vertices](Billiards/Vertices.lean) derives the tube bound from Euclidean distance to a finite vertex set. The two open sheets describe the measure. [Seam](Billiards/Seam.lean) derives the collision law from a straight segment in a disk. [PolygonRegularity](Billiards/PolygonRegularity.lean) recovers Cartesian derivatives from the two oriented directions. [Billiard](Billiards/Billiard.lean) folds the maximal trajectory and proves independence of the initial sheet under local deck symmetry.
 
 ## Convex polytopes
 
@@ -64,8 +70,7 @@ In particular, the proof takes a weak limit against a fixed coarse input before 
 * [Velocity.lean](Billiards/Velocity.lean) relates transitivity to invariant functions, and proves the ergodicity criterion under the finite-word and spatial factorization hypotheses. [Horizontal.lean](Billiards/Horizontal.lean) gives the moment calculation and the horizontal derivative recovery formula.
 * [Polytope](Billiards/Polytope.lean) constructs the normalized Liouville measure on the interior times the unit sphere. [Invariants](Billiards/Invariants.lean) gives the unique L² angular representative fixed by the closed group. [Sphere](Billiards/Sphere.lean) realizes the transverse covariance identity with normalized spherical area.
 * [LocalConstancy](Billiards/LocalConstancy.lean) proves that vanishing spatial weak derivatives imply almost everywhere constancy on a connected chart. [Spatial](Billiards/Spatial.lean) and [Interior](Billiards/Interior.lean) pass from chart data to velocity factorization, comparing the two open sides of each facet.
-
-* [Facet](Billiards/Facet.lean) constructs positive-volume half-balls and the measure-preserving affine reflection from an irredundant facet constraint. [Projection](Billiards/Projection.lean) projects invariant frame probability to spherical probability. [FrameMoment](Billiards/FrameMoment.lean) proves the transverse second moment for all integrable first-column weights, and horizontal recovery for that frame law.
+* [Facet](Billiards/Facet.lean) constructs positive-volume half-balls and the measure-preserving affine reflection from an irredundant facet constraint. [Projection](Billiards/Projection.lean) projects invariant frame probability to spherical probability. [FrameMoment](Billiards/FrameMoment.lean) proves the transverse second moment for all integrable first-column weights, and horizontal recovery for that frame law. [FrameChart](Billiards/FrameChart.lean) constructs the averaging operator and derives the core tests from directional derivatives in a frame chart.
 
 ## Local analysis and geometry
 
@@ -77,6 +82,8 @@ In particular, the proof takes a weak limit against a fixed coarse input before 
 * [LocalAnalysis](Billiards/LocalAnalysis.lean) and [Itineraries](Billiards/Itineraries.lean) supply global dynamics and finite collision lists from local survival, tube and unfolding laws. [Skeleton](Billiards/Skeleton.lean) proves the quadratic tube bound on the physical polytope from its defining inequalities. [PolytopeFlow](Billiards/PolytopeFlow.lean) transfers that bound to the lift.
 * [Applications](Billiards/Applications.lean) proves the group calculations for regular simplex and piston models, and their dynamical conclusions conditional on the polytope criterion.
 
+* [AngularKernel](Billiards/AngularKernel.lean) proves support preservation and angular commutation for spatial regularizers under a fiberwise rotation. [Patching](Billiards/Patching.lean) passes from local kernel formulas and finite propagation to global symmetry and interior exchange using a countable cover.
+
 ## Remaining work
 
-The theorems above quantify over measured flows and chart data. A complete geometric proof needs to construct these objects from the table or cone metric, prove the local survival and seam laws, and check the chart compatibility and distance comparison on the lift. The Euclidean smoothing results must be assembled on the regular atlas. In particular, the operator hypotheses in `Smoothing` require interior commutation, support-compatible symmetry, and graph approximation of the projected derivatives. The appendix arguments and examples have only partial coverage.
+For an arbitrary table or cone metric, one still needs to construct the glued regular phase space and its charts, realize the short-step laws, and check chart compatibility and distance comparison on the lift. The continuation argument takes care of longer times once these local hypotheses hold. The Euclidean smoothing results must be assembled on the regular atlas. In particular, the operator hypotheses in `Smoothing` require interior commutation, support-compatible symmetry, and graph approximation of the projected derivatives. The appendix arguments and examples have only partial coverage.
